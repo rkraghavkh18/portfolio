@@ -4,8 +4,8 @@ export const profile = {
   intro:
     "I build data pipelines and the quality checks around them, first for enterprise analytics and now for AI training data.",
   about: [
-    "I studied Chemical Engineering at SVNIT Surat, with a minor in Computer Engineering, and moved into data engineering in 2023. At Deloitte I built ETL pipelines and reporting for Oil & Gas production revenue data. Since 2025 I've been at Syniti, working on Finance and Supply Chain data.",
-    "The thread through all of it is data quality: making sure data is complete, unique and reconciled before anyone relies on it. My side project applies the same idea to AI training data.",
+    "I work with the data that businesses run on: supply chain, finance, vendor and customer data. Over 3+ years at Deloitte and Syniti, I've built pipelines that bring this data together from many source systems and get it ready for reporting and migration.",
+    "Most of that work comes down to data quality. Before anyone relies on the data, I make sure it is complete, unique and reconciled across systems. My side project applies the same idea to AI training data.",
   ],
   now: [
     {
