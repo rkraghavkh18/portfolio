@@ -39,23 +39,6 @@ export function GitHubIcon(props) {
   )
 }
 
-export function PhoneIcon(props) {
-  return (
-    <svg {...base} {...props}>
-      <path d="M21 16.5v2.6a2 2 0 0 1-2.2 2 19.5 19.5 0 0 1-8.5-3 19.2 19.2 0 0 1-5.9-5.9 19.5 19.5 0 0 1-3-8.6A2 2 0 0 1 3.4 1.4H6a2 2 0 0 1 2 1.7c.1 1 .3 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.2a16 16 0 0 0 5.9 5.9l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" />
-    </svg>
-  )
-}
-
-export function ArrowIcon(props) {
-  return (
-    <svg {...base} {...props}>
-      <path d="M5 12h14" />
-      <path d="m13 6 6 6-6 6" />
-    </svg>
-  )
-}
-
 export function DownloadIcon(props) {
   return (
     <svg {...base} {...props}>

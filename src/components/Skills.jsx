@@ -1,30 +1,43 @@
-import { skills } from '../data.js'
-import { Card, Reveal, Section } from './primitives.jsx'
+import { awards, education, skills } from '../data.js'
+import { Reveal, Section } from './primitives.jsx'
 
 export default function Skills() {
   return (
-    <Section id="skills" eyebrow="Toolkit" title="Technical skills">
-      <div className="grid gap-4 sm:grid-cols-2">
-        {skills.map((group, i) => (
-          <Reveal key={group.group} delay={(i % 2) * 60}>
-            <Card className="h-full">
-              <h3 className="font-mono text-xs tracking-[0.14em] text-accent-500 uppercase">
-                {group.group}
-              </h3>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-md border border-ink-700 bg-ink-800/60 px-2.5 py-1.5 text-xs text-mist-300"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          </Reveal>
-        ))}
-      </div>
+    <Section id="skills" title="Skills">
+      <Reveal>
+        <dl className="divide-y divide-ink-700 rounded-xl border border-ink-700 bg-ink-900/60">
+          {skills.map((group) => (
+            <div key={group.group} className="grid gap-2 px-5 py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
+              <dt className="text-sm font-semibold text-mist-100">{group.group}</dt>
+              <dd className="text-sm leading-relaxed text-mist-300">{group.items.join(', ')}</dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
+
+      <Reveal delay={80}>
+        <div className="mt-12 grid gap-10 md:grid-cols-2">
+          <div>
+            <h3 className="text-lg font-semibold text-mist-100">Awards</h3>
+            <ul className="mt-4 space-y-4">
+              {awards.map((award) => (
+                <li key={award.title}>
+                  <p className="text-sm font-semibold text-mist-100">{award.title}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-mist-400">{award.body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-lg font-semibold text-mist-100">Education</h3>
+            <p className="mt-4 text-sm font-semibold text-mist-100">{education.school}</p>
+            <p className="mt-1 text-sm leading-relaxed text-mist-300">{education.degree}</p>
+            <p className="mt-1 text-sm text-mist-400">
+              {education.period} · {education.detail}
+            </p>
+          </div>
+        </div>
+      </Reveal>
     </Section>
   )
 }

@@ -21,7 +21,7 @@ export function Reveal({ children, delay = 0, className = '' }) {
           }
         })
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' },
     )
     observer.observe(node)
     return () => observer.disconnect()
@@ -38,18 +38,12 @@ export function Reveal({ children, delay = 0, className = '' }) {
   )
 }
 
-export function Section({ id, eyebrow, title, children, className = '' }) {
+export function Section({ id, title, children }) {
   return (
-    <section id={id} className={`mx-auto w-full max-w-5xl px-4 py-20 sm:px-6 sm:py-24 ${className}`}>
-      <Reveal>
-        <div className="mb-10 sm:mb-14">
-          <p className="mb-3 font-mono text-xs tracking-[0.2em] text-accent-500 uppercase">
-            {eyebrow}
-          </p>
-          <h2 className="text-2xl font-bold tracking-tight text-mist-100 sm:text-3xl">{title}</h2>
-          <div className="mt-5 h-px w-full bg-gradient-to-r from-accent-500/50 via-ink-600 to-transparent" />
-        </div>
-      </Reveal>
+    <section id={id} className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+      <h2 className="mb-8 border-b border-ink-700 pb-4 text-2xl font-bold tracking-tight text-mist-100 sm:text-3xl">
+        {title}
+      </h2>
       {children}
     </section>
   )
@@ -65,9 +59,7 @@ export function Tag({ children }) {
 
 export function Card({ children, className = '' }) {
   return (
-    <div
-      className={`rounded-xl border border-ink-700 bg-ink-900/60 p-6 transition-colors duration-300 hover:border-ink-600 ${className}`}
-    >
+    <div className={`rounded-xl border border-ink-700 bg-ink-900/60 p-5 sm:p-6 ${className}`}>
       {children}
     </div>
   )
