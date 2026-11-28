@@ -40,10 +40,8 @@ export function Reveal({ children, delay = 0, className = '' }) {
 
 export function Section({ id, title, children }) {
   return (
-    <section id={id} className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
-      <h2 className="mb-8 border-b border-ink-700 pb-4 text-2xl font-bold tracking-tight text-mist-100 sm:text-3xl">
-        {title}
-      </h2>
+    <section id={id} className="mx-auto w-full max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
+      <h2 className="mb-8 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{title}</h2>
       {children}
     </section>
   )
@@ -51,16 +49,12 @@ export function Section({ id, title, children }) {
 
 export function Tag({ children }) {
   return (
-    <span className="rounded-full border border-ink-600 bg-ink-800/70 px-3 py-1 font-mono text-[11px] text-mist-300">
+    <span className="rounded-full border border-line bg-page px-3 py-1 text-xs text-body">
       {children}
     </span>
   )
 }
 
 export function Card({ children, className = '' }) {
-  return (
-    <div className={`rounded-xl border border-ink-700 bg-ink-900/60 p-5 sm:p-6 ${className}`}>
-      {children}
-    </div>
-  )
+  return <div className={`rounded-2xl bg-soft p-5 sm:p-7 ${className}`}>{children}</div>
 }

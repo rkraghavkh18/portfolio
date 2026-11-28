@@ -4,46 +4,41 @@ import { Card, Reveal, Section, Tag } from './primitives.jsx'
 export default function Projects() {
   return (
     <Section id="work" title="Work">
-      <div className="space-y-6">
+      <div className="space-y-5">
         {caseStudies.map((study, i) => (
           <Reveal key={study.title} delay={i * 60}>
             <Card>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="font-mono text-[11px] tracking-[0.14em] text-mist-400 uppercase">
-                    {study.source}
-                  </p>
-                  <h3 className="mt-1.5 text-lg font-semibold text-mist-100 sm:text-xl">
+                  <p className="text-xs font-medium tracking-wide text-muted uppercase">{study.source}</p>
+                  <h3 className="mt-1.5 text-xl font-semibold tracking-tight text-ink sm:text-2xl">
                     {study.title}
                   </h3>
                 </div>
-                <span className="rounded-full border border-accent-500/30 bg-accent-500/10 px-3 py-1 font-mono text-[11px] text-accent-400">
+                <span className="rounded-full border border-line-strong bg-page px-3 py-1 text-xs font-medium text-ink">
                   {study.highlight}
                 </span>
               </div>
 
-              <p className="mt-4 max-w-3xl text-sm leading-relaxed text-mist-300">{study.summary}</p>
+              <p className="mt-4 max-w-3xl text-base leading-relaxed text-body">{study.summary}</p>
 
               <Flow steps={study.flow} />
 
               <ul className="mt-5 max-w-3xl space-y-2.5">
                 {study.points.map((point) => (
-                  <li key={point} className="flex gap-2.5 text-sm leading-relaxed text-mist-300">
-                    <span
-                      className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent-500/70"
-                      aria-hidden="true"
-                    />
+                  <li key={point} className="flex gap-3 text-sm leading-relaxed text-body">
+                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-faint" aria-hidden="true" />
                     <span>{point}</span>
                   </li>
                 ))}
               </ul>
 
-              <p className="mt-5 text-sm leading-relaxed text-mist-100">
-                <span className="mr-2 font-mono text-[11px] tracking-[0.14em] text-accent-500 uppercase">
-                  Result
-                </span>
-                {study.result}
-              </p>
+              {study.result && (
+                <p className="mt-5 text-sm leading-relaxed text-body">
+                  <span className="mr-2 font-semibold text-ink">Result</span>
+                  {study.result}
+                </p>
+              )}
 
               <div className="mt-5 flex flex-wrap gap-2">
                 {study.stack.map((s) => (
@@ -63,19 +58,19 @@ function Flow({ steps }) {
   return (
     <ol
       aria-label="Pipeline stages"
-      className="mt-5 flex flex-col gap-1.5 rounded-lg border border-ink-700 bg-ink-950/60 p-3 md:flex-row md:items-stretch"
+      className="mt-5 flex flex-col gap-1.5 rounded-xl border border-line bg-page p-3 md:flex-row md:items-stretch"
     >
       {steps.map((step, i) => (
         <li
           key={step.label}
           className="flex flex-col gap-1.5 md:min-w-0 md:flex-1 md:flex-row md:items-stretch"
         >
-          <div className="flex-1 rounded-md border border-ink-600 bg-ink-800/80 px-3 py-2.5 md:min-w-0">
-            <span className="block text-xs font-semibold text-mist-100">{step.label}</span>
-            <span className="mt-0.5 block text-[11px] leading-snug text-mist-400">{step.note}</span>
+          <div className="flex-1 rounded-lg bg-soft px-3 py-2.5 md:min-w-0">
+            <span className="block text-xs font-semibold text-ink">{step.label}</span>
+            <span className="mt-0.5 block text-[11px] leading-snug text-muted">{step.note}</span>
           </div>
           {i < steps.length - 1 && (
-            <span className="flex items-center justify-center text-accent-500/70" aria-hidden="true">
+            <span className="flex items-center justify-center text-faint" aria-hidden="true">
               <svg
                 width="14"
                 height="14"

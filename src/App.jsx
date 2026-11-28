@@ -19,9 +19,9 @@ export default function App() {
         <Skills />
         <Contact />
       </main>
-      <footer className="border-t border-ink-800">
+      <footer className="border-t border-line">
         <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6">
-          <p className="font-mono text-xs text-mist-400">
+          <p className="text-xs text-muted">
             © {new Date().getFullYear()} {profile.name}
           </p>
         </div>

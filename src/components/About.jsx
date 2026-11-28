@@ -5,7 +5,7 @@ export default function About() {
   return (
     <Section id="about" title="About">
       <Reveal>
-        <div className="max-w-3xl space-y-5 text-base leading-relaxed text-mist-300">
+        <div className="max-w-3xl space-y-5 text-lg leading-relaxed text-body">
           {profile.about.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}

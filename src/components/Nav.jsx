@@ -33,17 +33,12 @@ export default function Nav() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled ? 'border-b border-ink-700/80 bg-ink-950/85 backdrop-blur-md' : 'border-b border-transparent'
+        scrolled || open ? 'border-b border-line bg-page/85 backdrop-blur-md' : 'border-b border-transparent'
       }`}
     >
-      <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-4 sm:px-6">
-        <a href="#top" className="group flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-md border border-accent-500/40 bg-accent-500/10 font-mono text-sm font-semibold text-accent-400">
-            RK
-          </span>
-          <span className="hidden text-sm font-semibold tracking-tight text-mist-100 sm:inline">
-            {profile.name}
-          </span>
+      <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-4 sm:px-6">
+        <a href="#top" className="text-sm font-semibold tracking-tight text-ink">
+          {profile.name}
         </a>
 
         <nav className="hidden items-center gap-1 md:flex">
@@ -52,9 +47,7 @@ export default function Nav() {
               key={s.id}
               href={`#${s.id}`}
               className={`rounded-md px-3 py-2 text-sm transition-colors ${
-                active === s.id
-                  ? 'text-accent-400'
-                  : 'text-mist-400 hover:text-mist-100'
+                active === s.id ? 'text-ink' : 'text-muted hover:text-ink'
               }`}
             >
               {s.label}
@@ -67,7 +60,7 @@ export default function Nav() {
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
-          className="rounded-md border border-ink-600 p-2 text-mist-300 md:hidden"
+          className="rounded-md p-2 text-ink md:hidden"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
             {open ? (
@@ -77,9 +70,8 @@ export default function Nav() {
               </>
             ) : (
               <>
-                <path d="M4 7h16" />
-                <path d="M4 12h16" />
-                <path d="M4 17h16" />
+                <path d="M4 8h16" />
+                <path d="M4 16h16" />
               </>
             )}
           </svg>
@@ -87,13 +79,13 @@ export default function Nav() {
       </div>
 
       {open && (
-        <nav className="border-t border-ink-700 bg-ink-950/95 px-4 pb-4 backdrop-blur-md md:hidden">
+        <nav className="px-4 pb-4 md:hidden">
           {sections.map((s) => (
             <a
               key={s.id}
               href={`#${s.id}`}
               onClick={() => setOpen(false)}
-              className="block rounded-md px-2 py-3 text-sm text-mist-300 hover:text-accent-400"
+              className="block border-b border-line py-3 text-sm text-ink last:border-b-0"
             >
               {s.label}
             </a>
