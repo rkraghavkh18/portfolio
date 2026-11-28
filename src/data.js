@@ -2,10 +2,10 @@ export const profile = {
   name: "Raghav Khandelwal",
   role: "Data Quality and Applied AI Engineer",
   intro:
-    "I build data pipelines and the quality checks around them. These days I also build agents and prepare synthetic data for STEM fields like life sciences, so AI models learn from better data.",
+    "I build data pipelines and the quality checks around them. These days I also build agents and generate synthetic data for STEM fields like life sciences, so AI models learn from better data.",
   about: [
     "I'm a data quality engineer with 3+ years in data engineering. I started on enterprise pipelines for Finance and Supply Chain data, running about 100 GB per cycle on Databricks, PySpark and Airflow while keeping a 99.7% data quality SLA.",
-    "Alongside my job at Syniti, I work on applied AI as a side project. I build agents with Claude Code, custom skills and prompt engineering, and orchestrate them to check training data and prepare synthetic data for STEM fields such as life sciences. It's the same work in a new setting: making sure the data is right, this time before a model is trained on it.",
+    "Alongside my job at Syniti, I work on applied AI as a side project. I build agents with Claude Code, custom skills and prompt engineering, and orchestrate them to check training data and generate synthetic data for STEM fields such as life sciences. It's the same work in a new setting: making sure the data is right, this time before a model is trained on it.",
   ],
   email: "raghavrakh@gmail.com",
   linkedin: "https://www.linkedin.com/in/raghav-khandelwal-253489196/",
@@ -26,24 +26,24 @@ export const coreStack = [
 
 export const caseStudies = [
   {
-    title: "Agents for training data quality and synthetic STEM data",
+    title: "Agents for training data quality and synthetic data generation",
     source: "Side project",
     highlight: "Agent orchestration",
     summary:
-      "I build agents with Claude Code, custom skills and prompt engineering. They check training data so models learn from clean examples, and they prepare synthetic data for STEM fields such as life sciences.",
+      "I build agents with Claude Code, custom skills and prompt engineering. They check training data so models learn from clean examples, and they generate synthetic data for STEM fields such as life sciences.",
     points: [
       "Validation code and agents that catch data quality problems before the data is used to train a model.",
-      "Synthetic data preparation for STEM, including packaging agentic tasks for life sciences.",
-      "Orchestration of multiple agents across the data preparation and quality steps.",
+      "Synthetic data generation for STEM, including packaging agentic tasks for life sciences.",
+      "Orchestration of multiple agents across the generation and quality steps.",
     ],
     flow: [
       { label: "Claude Code + skills", note: "Build the agents" },
       { label: "Orchestration", note: "Run agents together" },
       { label: "Quality checks", note: "Validate the data" },
-      { label: "Synthetic STEM data", note: "e.g. life sciences" },
+      { label: "Synthetic data generation", note: "STEM, e.g. life sciences" },
       { label: "Model training", note: "Clean data in" },
     ],
-    stack: ["Claude Code", "Agent skills", "Prompt engineering", "Agent orchestration", "Synthetic data"],
+    stack: ["Claude Code", "Agent skills", "Prompt engineering", "Agent orchestration", "Synthetic data generation"],
   },
   {
     title: "Data quality framework for 100 GB per cycle",
@@ -66,22 +66,26 @@ export const caseStudies = [
     stack: ["Databricks", "PySpark", "Airflow", "Kafka", "dbt", "Great Expectations"],
   },
   {
-    title: "Agentic workflow for data quality investigation",
+    title: "Oil & Gas production revenue pipelines",
     source: "Deloitte",
-    highlight: "Agentic AI",
+    highlight: "6 hrs to 4 hrs",
     summary:
-      "I designed a workflow where each agent owns one step of a data quality investigation and works from SQL and metadata.",
+      "High-volume Oil & Gas production revenue data came from multiple source systems. I designed and built the scalable ETL pipelines in Python and SQL that bring it together.",
     points: [
-      "Separate agents for data profiling, quality-rule analysis, exception investigation and root-cause identification.",
+      "Tuned SQL queries, stored procedures, window functions and execution plans for the reporting layer.",
+      "Built 20+ Power BI dashboards on optimized semantic models with DAX, row-level security and incremental refresh.",
+      "Supported production deployments, release validation and cutover activities.",
     ],
-    result: "An exception goes from detection to an identified root cause using SQL and metadata.",
+    result:
+      "Pipeline runtime cut from 6 hours to 4, weekly reporting from 4 hours to 20 minutes, and near real-time production revenue KPIs for executives.",
     flow: [
-      { label: "Profiling agent", note: "Data profiling" },
-      { label: "Rule agent", note: "Quality-rule analysis" },
-      { label: "Investigation agent", note: "Exception investigation" },
-      { label: "Root-cause agent", note: "Root cause" },
+      { label: "Source systems", note: "Production revenue data" },
+      { label: "Python + SQL ETL", note: "Integrate sources" },
+      { label: "Optimized SQL", note: "Tuned queries and procedures" },
+      { label: "Semantic models", note: "DAX, RLS, incremental refresh" },
+      { label: "Power BI", note: "Executive revenue KPIs" },
     ],
-    stack: ["Agentic AI", "SQL", "Metadata"],
+    stack: ["Python", "SQL", "Power BI", "DAX", "Row-Level Security"],
   },
   {
     title: "Enterprise data platform pipeline",
@@ -116,8 +120,8 @@ export const experience = [
     points: [
       "Build agents with Claude Code, custom skills and prompt engineering.",
       "Write validation code and agents that keep training data clean so models can be trained on it.",
-      "Prepare synthetic data for STEM fields, including packaging agentic tasks for life sciences.",
-      "Orchestrate multiple agents across the data preparation and quality steps.",
+      "Generate synthetic data for STEM fields, including packaging agentic tasks for life sciences.",
+      "Orchestrate multiple agents across the generation and quality steps.",
     ],
   },
   {
@@ -139,9 +143,9 @@ export const experience = [
     location: "Bengaluru, India",
     points: [
       "Built ETL pipelines in Python and SQL for Oil & Gas production revenue data and cut pipeline runtime from 6 hours to 4.",
-      "Designed an agentic workflow for data profiling, quality-rule analysis, exception investigation and root-cause identification.",
       "Tuned SQL queries, stored procedures and execution plans, taking weekly reporting from 4 hours to 20 minutes.",
       "Built 20+ Power BI dashboards with DAX, row-level security and incremental refresh for executive revenue KPIs.",
+      "Designed an agentic workflow for data profiling, quality-rule analysis, exception investigation and root-cause identification.",
     ],
   },
 ];
@@ -153,7 +157,7 @@ export const skills = [
   },
   {
     group: "AI and agents",
-    items: ["Claude Code", "Agent skills", "Prompt engineering", "Agent orchestration", "Synthetic data for STEM", "Agentic workflows"],
+    items: ["Claude Code", "Agent skills", "Prompt engineering", "Agent orchestration", "Synthetic data generation", "Agentic workflows"],
   },
   {
     group: "Data platform",
