@@ -2,10 +2,23 @@ export const profile = {
   name: "Raghav Khandelwal",
   role: "Data Quality and Applied AI Engineer",
   intro:
-    "I build data pipelines and the quality checks around them. These days I also build agents and generate synthetic data for STEM fields like life sciences, so AI models learn from better data.",
+    "I build data pipelines and the quality checks around them, first for enterprise analytics and now for AI training data.",
   about: [
-    "I'm a data quality engineer with 3+ years in data engineering. I started on enterprise pipelines for Finance and Supply Chain data, running about 100 GB per cycle on Databricks, PySpark and Airflow while keeping a 99.7% data quality SLA.",
-    "Alongside my job at Syniti, I work on applied AI as a side project. I build agents with Claude Code, custom skills and prompt engineering, and orchestrate them to check training data and generate synthetic data for STEM fields such as life sciences. It's the same work in a new setting: making sure the data is right, this time before a model is trained on it.",
+    "I studied Chemical Engineering at SVNIT Surat, with a minor in Computer Engineering, and moved into data engineering in 2023. At Deloitte I built ETL pipelines and reporting for Oil & Gas production revenue data. Since 2025 I've been at Syniti, working on Finance and Supply Chain data.",
+    "The thread through all of it is data quality: making sure data is complete, unique and reconciled before anyone relies on it. My side project applies the same idea to AI training data.",
+  ],
+  now: [
+    {
+      label: "Job",
+      title: "Data Consultant, Data Engineer at Syniti",
+      detail: "Since March 2025 · Remote, India",
+    },
+    {
+      label: "Side project",
+      title: "Applied AI and Data Engineer",
+      detail: "Agents and synthetic data generation for STEM · Since 2026",
+      caseId: "agents",
+    },
   ],
   email: "raghavrakh@gmail.com",
   linkedin: "https://www.linkedin.com/in/raghav-khandelwal-253489196/",
@@ -26,15 +39,16 @@ export const coreStack = [
 
 export const caseStudies = [
   {
+    id: "agents",
+    short: "Agents and synthetic data",
     title: "Agents for training data quality and synthetic data generation",
     source: "Side project",
     highlight: "Agent orchestration",
     summary:
-      "I build agents with Claude Code, custom skills and prompt engineering. They check training data so models learn from clean examples, and they generate synthetic data for STEM fields such as life sciences.",
+      "I build agents with Claude Code, custom skills and prompt engineering, and orchestrate them to check training data and generate synthetic data for STEM fields.",
     points: [
-      "Validation code and agents that catch data quality problems before the data is used to train a model.",
-      "Synthetic data generation for STEM, including packaging agentic tasks for life sciences.",
-      "Orchestration of multiple agents across the generation and quality steps.",
+      "Validation code and agents catch data quality problems before the data is used to train a model.",
+      "One example is packaging agentic tasks for life sciences.",
     ],
     flow: [
       { label: "Claude Code + skills", note: "Build the agents" },
@@ -43,9 +57,11 @@ export const caseStudies = [
       { label: "Synthetic data generation", note: "STEM, e.g. life sciences" },
       { label: "Model training", note: "Clean data in" },
     ],
-    stack: ["Claude Code", "Agent skills", "Prompt engineering", "Agent orchestration", "Synthetic data generation"],
+    stack: ["Claude Code", "Agent skills", "Prompt engineering", "Agent orchestration"],
   },
   {
+    id: "data-quality",
+    short: "Data quality framework",
     title: "Data quality framework for 100 GB per cycle",
     source: "Syniti",
     highlight: "99.7% data quality SLA",
@@ -66,6 +82,8 @@ export const caseStudies = [
     stack: ["Databricks", "PySpark", "Airflow", "Kafka", "dbt", "Great Expectations"],
   },
   {
+    id: "oil-gas",
+    short: "Oil & Gas pipelines",
     title: "Oil & Gas production revenue pipelines",
     source: "Deloitte",
     highlight: "6 hrs to 4 hrs",
@@ -88,6 +106,8 @@ export const caseStudies = [
     stack: ["Python", "SQL", "Power BI", "DAX", "Row-Level Security"],
   },
   {
+    id: "platform",
+    short: "Enterprise data platform",
     title: "Enterprise data platform pipeline",
     source: "Project",
     highlight: "About 40% faster",
@@ -113,28 +133,24 @@ export const caseStudies = [
 
 export const experience = [
   {
-    company: "Independent",
-    role: "Applied AI and Data Engineer",
-    period: "2026 to Present",
-    location: "Side project",
-    points: [
-      "Build agents with Claude Code, custom skills and prompt engineering.",
-      "Write validation code and agents that keep training data clean so models can be trained on it.",
-      "Generate synthetic data for STEM fields, including packaging agentic tasks for life sciences.",
-      "Orchestrate multiple agents across the generation and quality steps.",
-    ],
-  },
-  {
     company: "Syniti",
     role: "Data Consultant, Data Engineer",
     period: "March 2025 to Present",
     location: "Remote, India",
+    current: true,
     points: [
       "Built ETL/ELT pipelines on Databricks, PySpark and Delta Lake that process about 100 GB of Finance and Supply Chain data from multiple source systems.",
       "Set up a data quality framework with dbt and Great Expectations that holds a 99.7% data quality SLA.",
       "Built Airflow DAGs for batch pipelines and Kafka streaming ingestion, which cut manual work by over 25 hours a week.",
       "Built parameterized Azure Data Factory pipelines that run Databricks notebooks across dev, test and production.",
     ],
+    alongside: {
+      label: "Alongside Syniti",
+      title: "Side project: Applied AI and Data Engineer",
+      period: "2026 to Present",
+      text: "Agents built with Claude Code that check training data and generate synthetic data for STEM.",
+      caseId: "agents",
+    },
   },
   {
     company: "Deloitte Consulting USI",
@@ -204,5 +220,6 @@ export const sections = [
   { id: "work", label: "Work" },
   { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
+  { id: "background", label: "Background" },
   { id: "contact", label: "Contact" },
 ];

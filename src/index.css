@@ -1,17 +1,28 @@
 @import "tailwindcss";
 
-/* Neutral greyscale palette, close to apple.com */
+/* Neutral greyscale palette, close to apple.com. System fonts: SF on Apple, Segoe UI on Windows. */
 @theme {
-  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
 
+  /* light sections */
   --color-page: #ffffff;
   --color-soft: #f5f5f7;
   --color-line: #e5e5ea;
   --color-line-strong: #d2d2d7;
   --color-ink: #1d1d1f;
   --color-body: #424245;
-  --color-muted: #6e6e73;
+  --color-muted: #5f5f64;
   --color-faint: #a1a1a6;
+
+  /* dark band (Work) */
+  --color-night: #0b0b0c;
+  --color-night-raised: #1c1c1e;
+  --color-night-step: #2c2c2e;
+  --color-night-line: #3a3a3c;
+  --color-night-text: #f5f5f7;
+  --color-night-body: #d1d1d6;
+  --color-night-muted: #a1a1a6;
 }
 
 html {
@@ -24,6 +35,7 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
@@ -33,10 +45,12 @@ body {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 2px;
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
+/* Fade-in on scroll */
 .reveal {
   opacity: 0;
   transform: translateY(14px);
@@ -47,7 +61,26 @@ button:focus-visible {
   transform: none;
 }
 
+/* Pipeline stages appear left to right */
+.flow-step {
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+}
+.flow-visible .flow-step {
+  opacity: 1;
+  transform: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .reveal,
+  .flow-step { opacity: 1 !important; transform: none !important; transition: none !important; }
 }

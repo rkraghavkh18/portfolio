@@ -1,0 +1,62 @@
+<!doctype html>
+<!--
+  Source for public/og.png (the link-preview image) and public/apple-touch-icon.png.
+  Regenerate after changing the name, title or metrics, e.g. with Edge or Chrome:
+    msedge --headless=new --hide-scrollbars --window-size=1200,630 --screenshot=public/og.png scripts/og.html
+    msedge --headless=new --hide-scrollbars --window-size=500,500 --screenshot=public/apple-touch-icon.png "scripts/og.html?icon"
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  html, body { margin: 0; background: #fff; }
+  body {
+    font-family: -apple-system, "Segoe UI Variable Display", "Segoe UI", Helvetica, Arial, sans-serif;
+    color: #1d1d1f;
+    -webkit-font-smoothing: antialiased;
+  }
+  .card {
+    box-sizing: border-box; width: 1200px; height: 630px; padding: 76px 84px 64px;
+    display: flex; flex-direction: column;
+  }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .mark {
+    width: 64px; height: 64px; border-radius: 16px; background: #1d1d1f; color: #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 26px;
+  }
+  .name { font-size: 88px; font-weight: 600; letter-spacing: -0.035em; line-height: 1; margin: 0; }
+  .role { margin: 22px 0 0; font-size: 36px; font-weight: 500; color: #5f5f64; letter-spacing: -0.01em; }
+  .metrics { margin-top: auto; display: flex; gap: 16px; }
+  .m { flex: 1; background: #f5f5f7; border-radius: 22px; padding: 24px 26px; }
+  .v { font-size: 46px; font-weight: 600; letter-spacing: -0.02em; }
+  .l { margin-top: 6px; font-size: 20px; color: #5f5f64; }
+  .url { margin-top: 26px; font-size: 22px; color: #5f5f64; }
+
+  .icon { width: 500px; height: 500px; background: #1d1d1f; color: #fff;
+    display: none; align-items: center; justify-content: center; font-weight: 700; font-size: 200px; letter-spacing: -0.02em; }
+  body.is-icon .card { display: none; }
+  body.is-icon .icon { display: flex; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="top">
+      <div>
+        <h1 class="name">Raghav Khandelwal</h1>
+        <p class="role">Data Quality and Applied AI Engineer</p>
+      </div>
+      <div class="mark">RK</div>
+    </div>
+    <div class="metrics">
+      <div class="m"><div class="v">3+</div><div class="l">Years in data engineering</div></div>
+      <div class="m"><div class="v">99.7%</div><div class="l">Data quality SLA</div></div>
+      <div class="m"><div class="v">100 GB</div><div class="l">Processed per pipeline cycle</div></div>
+    </div>
+    <div class="url">rkraghavkh18.github.io/portfolio</div>
+  </div>
+  <div class="icon">RK</div>
+  <script>
+    if (location.search.includes('icon')) document.body.classList.add('is-icon')
+  </script>
+</body>
+</html>

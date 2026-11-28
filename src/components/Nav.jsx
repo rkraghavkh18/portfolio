@@ -1,10 +1,31 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { sections, profile } from '../data.js'
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('')
   const [open, setOpen] = useState(false)
+  const toggleRef = useRef(null)
+
+  // Escape closes the mobile menu and returns focus to its button
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        toggleRef.current?.focus()
+      }
+    }
+    const onResize = () => {
+      if (window.matchMedia('(min-width: 768px)').matches) setOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('resize', onResize)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('resize', onResize)
+    }
+  }, [open])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -41,13 +62,14 @@ export default function Nav() {
           {profile.name}
         </a>
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Sections" className="hidden items-center gap-1 md:flex">
           {sections.map((s) => (
             <a
               key={s.id}
               href={`#${s.id}`}
+              aria-current={active === s.id ? 'location' : undefined}
               className={`rounded-md px-3 py-2 text-sm transition-colors ${
-                active === s.id ? 'text-ink' : 'text-muted hover:text-ink'
+                active === s.id ? 'font-medium text-ink' : 'text-muted hover:text-ink'
               }`}
             >
               {s.label}
@@ -56,7 +78,9 @@ export default function Nav() {
         </nav>
 
         <button
+          ref={toggleRef}
           type="button"
+          aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
@@ -79,7 +103,7 @@ export default function Nav() {
       </div>
 
       {open && (
-        <nav className="px-4 pb-4 md:hidden">
+        <nav id="mobile-menu" aria-label="Sections" className="px-4 pb-4 md:hidden">
           {sections.map((s) => (
             <a
               key={s.id}
